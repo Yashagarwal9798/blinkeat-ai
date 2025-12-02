@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id    String @id @default(uuid())
+  email String @unique
+  name  String?
+}
+
+model Product {
+  id    String @id @default(uuid())
+  sku   String @unique
+  name  String
+  price Float
+  json  Json?
+}
+
+model VirtualCart {
+  id        String   @id @default(uuid())
+  userId    String?
+  items     Json     @default("[]")
+  createdAt DateTime @default(now())
+}
+
+model RealCartItem {
+  id  String @id @default(uuid())
+  sku String
+  qty Int
+}
